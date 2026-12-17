@@ -1,0 +1,4 @@
+ENCRYPTION_KEY="change-me-to-a-32-char-or-longer-random-secret"
+ALLOWED_ORIGINS="http://localhost:3000"
+ANTIGRAVITY_OAUTH_CLIENT_ID=""
+ANTIGRAVITY_OAUTH_CLIENT_SECRET=""

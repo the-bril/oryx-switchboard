@@ -1,0 +1,54 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oryx-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ALLOWED_ORIGINS": "http://localhost:3000,http://localhost:8787,https://oryx-router-web.vercel.app,https://oryx-gateway.jobrillian.workers.dev"
+  },
+  "assets": {
+    "directory": "../web/out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "oryx-db",
+      "database_id": "50c89c99-5186-4d8b-bac8-44f1edb4ff1f",
+      "migrations_dir": "../../packages/database/migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CONFIG_KV",
+      "id": "b869a6cd3f374fc7bae0a90ac1bf623c"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COORDINATOR",
+        "class_name": "AccountCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["AccountCoordinator"]
+    }
+  ],
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  }
+  // Optional Paid/Enabled Bindings (automatically used by src/index.ts when configured):
+  // "r2_buckets": [{ "binding": "ARTIFACTS_R2", "bucket_name": "oryx-artifacts" }],
+  // "queues": {
+  //   "producers": [{ "binding": "USAGE_QUEUE", "queue": "oryx-usage-logs" }],
+  //   "consumers": [{ "queue": "oryx-usage-logs", "max_batch_size": 25, "max_batch_timeout": 5 }]
+  // }
+}

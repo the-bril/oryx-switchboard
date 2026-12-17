@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #e4ecea;
+  --bg: #f6f6f8;
+  --surface: #ffffff;
+  --surface-elevated: #eff1f5;
+  --border: #e6e8ee;
+  --text: #16171b;
+  --text-muted: #6c7280;
+  --accent: #16171b;
+  --accent-contrast: #ffffff;
+  --pastel-mint: #d3e5e1;
+  --pastel-pink: #ffd4ec;
+  --pastel-yellow: #ffe393;
+  --pastel-lavender: #dcd2f3;
+  --status-ok: #0f766e;
+  --status-err: #be123c;
+  --card-shadow: 0 10px 28px rgba(17, 24, 39, 0.04);
+}
+
+html.dark {
+  --canvas: #070709;
+  --bg: #0c0d10;
+  --surface: #14151a;
+  --surface-elevated: #1e2028;
+  --border: #272932;
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --accent: #fafafa;
+  --accent-contrast: #14151a;
+  --pastel-mint: #182b28;
+  --pastel-pink: #2f1b28;
+  --pastel-yellow: #2e2614;
+  --pastel-lavender: #221d33;
+  --status-ok: #34d399;
+  --status-err: #fb7185;
+  --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
+}
+
+@keyframes bar-grow-y {
+  from {
+    transform: scaleY(0);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bar-grow-x {
+  from {
+    transform: scaleX(0);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-bar-y {
+  transform-origin: bottom;
+  animation: bar-grow-y 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bar-x {
+  transform-origin: left;
+  animation: bar-grow-x 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

@@ -1,0 +1,15 @@
+node_modules
+.next
+.turbo
+.wrangler
+dist
+build
+.env
+.env.local
+.dev.vars
+*.tsbuildinfo
+coverage
+
+.vercel
+apps/web/out/
+apps/gateway/dist/
